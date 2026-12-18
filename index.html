@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caden · Free, ad-free music player for Android and iOS</title>
+<meta name="description" content="Caden is a fast, dark-first music player for Android and iOS. Stream without an account, follow live synced lyrics and listen offline in a pure OLED black interface.">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
+<meta property="og:title" content="Caden · Music, stripped back to pure sound"><meta property="og:description" content="Free, ad-free, no account. Synced lyrics, offline downloads and a pure OLED black interface."><meta property="og:url" content="https://cadenmusic.vercel.app"><meta property="og:image" content="https://cadenmusic.vercel.app/logo.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="logo.png"><link rel="canonical" href="https://cadenmusic.vercel.app">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="hd"><div class="wrap">
+<a class="brand" href="#top"><img src="logo.png" alt="" width="32" height="32">Caden</a>
+<button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav"><li><a href="#features">Features</a></li><li><a href="#discord">Discord RPC</a></li><li><a href="#install">Install</a></li><li><a href="#developer">Developer</a></li><li><a class="btn w sm" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Download</a></li></ul>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<span class="pill">Free &amp; Ad-Free · Android 8.0+ &amp; iOS</span>
+<h1>Music, stripped back to pure sound.</h1>
+<p class="lead">Caden is a fast, dark-first music player for Android and iOS. Stream without an account, follow live synced lyrics, and listen offline — all in a pure OLED black interface.</p>
+<div class="btns"><a class="btn w" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Download Latest</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Join the Discord</a></div>
+<p class="mono">Under development · tap the player to try it</p>
+</div>
+<div class="stage"><div class="phone"><div class="scr" aria-label="Caden player preview">
+<div class="notch"></div><div class="art"></div>
+<div class="tt"><b>Afterglow</b><span>Demo track · guyincrown</span></div>
+<div class="lyr" id="lyr" aria-live="off"></div>
+<div class="wv" id="wv" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="225" aria-valuenow="84" tabindex="0"></div>
+<div class="tm"><span id="t1">01:24</span><span>03:45</span></div>
+<div class="pbar"><button aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="pp" id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="ppi"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button></div>
+</div></div></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2 class="rv">Everything you need to just listen.</h2>
+<div class="grid">
+<div class="card rv"><h3>Zero-login streaming</h3><p>Search and stream tracks, albums and artists immediately, with no account wall or tracking.</p></div>
+<div class="card rv"><h3>Real-time synced lyrics</h3><p>Follow word-timed and line-synced lyrics as they play. Tap a line to jump to it.</p></div>
+<div class="card rv"><h3>Offline downloads &amp; local audio</h3><p>Save tracks to your device and play them next to your own MP3 and FLAC library.</p></div>
+<div class="card rv"><h3>Audio effects &amp; speed</h3><p>Slowed + reverb, nightcore pitch and speed sliders, EQ presets and a sleep timer.</p></div>
+<div class="card rv"><h3>Dynamic OLED themes</h3><p>A soft album-art glow blended into a true #000000 canvas. Easy on the battery, sharp day or night.</p></div>
+<div class="card rv"><h3>Caden Recap</h3><p>Private, on-device listening stats and shareable dark-mode recap cards.</p></div>
+</div></div></section>
+
+<section id="discord"><div class="wrap split">
+<div class="rv"><span class="mono">discord rich presence</span><h2 style="margin-top:1rem">Caden shows up on Discord.</h2><p class="lead">Your profile shows what you're playing, with the track, the artist and live progress. Nothing else leaves your phone.</p></div>
+<div class="rv"><div class="rpc"><small>Listening to Caden</small><div class="row"><img src="logo.png" alt="Caden logo" width="76" height="76"><div style="min-width:0;flex:1"><b>Afterglow</b><span>guyincrown</span><div class="prog"><i id="pg"></i></div><div class="tm"><span id="t2">01:24</span><span>03:45</span></div></div></div></div></div>
+</div></section>
+
+<section id="support"><div class="wrap">
+<h2 class="rv">Platform &amp; audio support.</h2>
+<div class="tw rv"><table>
+<thead><tr><th>PLATFORM</th><th>FORMAT / SOURCE</th><th>WHAT YOU GET</th></tr></thead>
+<tbody>
+<tr><td>Android</td><td>.apk</td><td>Android 8.0 and newer</td></tr>
+<tr><td>iOS</td><td>.ipa, sideloaded</td><td>AltStore or SideStore, no jailbreak</td></tr>
+<tr><td>Streaming &amp; synced lyrics</td><td>Online</td><td>No account, line and word-timed lyrics</td></tr>
+<tr><td>Local offline playback</td><td>MP3 / FLAC / M4A</td><td>Downloads plus your own library</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2 class="rv">Install Caden.</h2><p class="lead">Caden isn't on Google Play or the App Store yet. Pick your phone.</p>
+<div class="tabs" role="tablist"><button role="tab" id="tb-a" aria-selected="true" aria-controls="pa">Android (.apk)</button><button role="tab" id="tb-i" aria-selected="false" aria-controls="pi">iOS (.ipa)</button></div>
+<div class="panel" id="pa" role="tabpanel" aria-labelledby="tb-a"><ol class="st">
+<li><div><h3>Download the APK</h3><p>Open the latest release on GitHub and grab the .apk file.</p><div class="cp"><code>https://github.com/guyincrown/CadenMusic/releases/latest</code><button class="btn sm" data-copy="https://github.com/guyincrown/CadenMusic/releases/latest">Copy</button></div></div></li>
+<li><div><h3>Allow the install</h3><p>When Android asks, let your browser or file manager install unknown apps.</p></div></li>
+<li><div><h3>If Play Protect warns you</h3><p>You may see an unknown developer notice. It shows this for apps from developers it hasn't seen before. Tap More details, then Install anyway.</p></div></li>
+<li><div><h3>Open Caden and play</h3><p>No sign-up. Search for a track or point it at your local music.</p></div></li>
+</ol></div>
+<div class="panel" id="pi" role="tabpanel" aria-labelledby="tb-i" hidden><ol class="st">
+<li><div><h3>Install AltStore or SideStore</h3><p>Either one sideloads apps with a free Apple ID. You don't need a jailbreak or a paid developer account.</p></div></li>
+<li><div><h3>Download the IPA</h3><p>Open the latest release on your iPhone and save the .ipa file.</p><div class="cp"><code>https://github.com/guyincrown/CadenMusic/releases/latest</code><button class="btn sm" data-copy="https://github.com/guyincrown/CadenMusic/releases/latest">Copy</button></div></div></li>
+<li><div><h3>Open it in your sideloader</h3><p>Share the .ipa to AltStore or SideStore and let it install Caden.</p></div></li>
+<li><div><h3>Trust and refresh</h3><p>Sideloaded apps need a refresh about every 7 days. Both tools can do it automatically.</p></div></li>
+</ol></div>
+<div class="btns"><a class="btn w" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Latest release</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Join Caden HQ &lt;3</a></div>
+</div></section>
+
+<section id="developer"><div class="wrap dev">
+<img src="avatar.jpg" alt="Div's avatar" width="132" height="132" loading="lazy">
+<div class="rv"><h2>Built by Div.</h2><p class="lead">I'm Div (guyincrown, also isdivreal), an indie dev making Android apps, iOS tools and Discord bots. Caden is free and has no ads, and it will stay that way &lt;3</p>
+<div class="links"><a class="btn" href="https://crownwtf.vercel.app" target="_blank" rel="noopener">Portfolio</a><a class="btn" href="https://bloomcodeapp.vercel.app" target="_blank" rel="noopener">BloomCode</a><a class="btn" href="https://github.com/guyincrown/CadenMusic" target="_blank" rel="noopener">GitHub source</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Caden HQ &lt;3</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="logo.png" alt="" width="32" height="32">Caden</a><span class="mono">© 2026 guyincrown · Made with &lt;3</span></div></footer>
+<script src="script.js" defer></script>
+</body></html>
