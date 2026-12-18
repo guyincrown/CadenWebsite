@@ -11,20 +11,26 @@ all('[data-copy]').forEach(function(c){c.onclick=function(){var v=c.dataset.copy
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(d,d);else{var a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();d()}}});
 var io='IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(io){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target)}})},{threshold:.1});all('.rv').forEach(function(e){ob.observe(e)})}else all('.rv').forEach(function(e){e.classList.add('in')});
-/* player demo */
-var T=225,t=84,play=true,lines=[[0,'Every word lands on time'],[60,'Tap a line to jump there'],[110,'Slowed, sped up, your call'],[160,'Pure black, nothing else'],[200,'Just the sound']],
-wv=$('#wv'),bars=[],i,N=44,lyr=$('#lyr');
+/* player: real audio, waveform decoded from the file */
+var au=$('#au'),T=172,play=false,wv=$('#wv'),bars=[],N=44,lyr=$('#lyr'),ph=$('.phone'),i,
+lines=['Every word lands on time','Tap a line to jump there','Slowed, sped up, your call','Pure black, nothing else','Just the sound'];
 for(i=0;i<N;i++){var e=document.createElement('i');e.style.height=(18+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*82)+'%';wv.appendChild(e);bars.push(e)}
-lines.forEach(function(l,k){var p=document.createElement('p');p.textContent=l[1];p.onclick=function(){t=l[0];draw()};lyr.appendChild(p)});
-function f(s){s=Math.floor(s);return('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
-function draw(){var k=0;lines.forEach(function(l,j){if(t>=l[0])k=j});
+lines.forEach(function(l,k){var p=document.createElement('p');p.textContent=l;p.onclick=function(){au.currentTime=k*T/lines.length;draw()};lyr.appendChild(p)});
+function f(s){s=Math.floor(s||0);return('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function draw(){var t=au.currentTime||0,k=Math.min(lines.length-1,Math.floor(t/T*lines.length));
 bars.forEach(function(x,j){x.classList.toggle('f',j/N<t/T)});
 [].forEach.call(lyr.children,function(p,j){p.className=j===k?'on':'';p.style.display=Math.abs(j-k)<=1?'':'none'});
-$('#t1').textContent=f(t);$('#t2').textContent=f(t);$('#pg').style.width=(t/T*100)+'%';wv.setAttribute('aria-valuenow',Math.floor(t))}
-function seek(x){var r=wv.getBoundingClientRect();t=Math.max(0,Math.min(T-1,(x-r.left)/r.width*T));draw()}
+$('#t1').textContent=$('#t2').textContent=f(t);$('#pg').style.width=(t/T*100)+'%';wv.setAttribute('aria-valuenow',Math.floor(t))}
+au.onloadedmetadata=function(){T=au.duration||T;wv.setAttribute('aria-valuemax',Math.floor(T));all('.du').forEach(function(d){d.textContent=f(T)});draw()};
+au.ontimeupdate=draw;au.onended=function(){set(false);au.currentTime=0;draw()};
+function set(p){play=p;ph.classList.toggle('playing',p);$('#ppi').innerHTML=p?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4v16l13-8z"/>'}
+$('#pp').onclick=function(){if(au.paused){var r=au.play();if(r&&r.catch)r.catch(function(){});set(true)}else{au.pause();set(false)}};
+function seek(x){var r=wv.getBoundingClientRect();au.currentTime=Math.max(0,Math.min(T-.5,(x-r.left)/r.width*T));draw()}
 var drag=false;wv.onpointerdown=function(e){drag=true;wv.setPointerCapture(e.pointerId);seek(e.clientX)};wv.onpointermove=function(e){if(drag)seek(e.clientX)};wv.onpointerup=function(){drag=false};
-wv.onkeydown=function(e){if(e.key==='ArrowRight'){t=Math.min(T-1,t+5);draw()}if(e.key==='ArrowLeft'){t=Math.max(0,t-5);draw()}};
-$('#pp').onclick=function(){play=!play;$('#ppi').innerHTML=play?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4v16l13-8z"/>'};
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)play=false,$('#pp').onclick();
-setInterval(function(){if(play&&!document.hidden){t+=1;if(t>=T)t=0;draw()}},1000);draw();
+wv.onkeydown=function(e){if(e.key==='ArrowRight')au.currentTime=Math.min(T-.5,au.currentTime+5);if(e.key==='ArrowLeft')au.currentTime=Math.max(0,au.currentTime-5);draw()};
+set(false);draw();
+/* real waveform from the track (needs http/https; falls back to the static bars) */
+try{fetch('her.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){var C=window.AudioContext||window.webkitAudioContext,c=new C();return c.decodeAudioData(b).then(function(a){var d=a.getChannelData(0),s=Math.floor(d.length/N),m=0,v=[];for(var k=0;k<N;k++){var x=0;for(var q=k*s;q<(k+1)*s;q+=64)x+=Math.abs(d[q]);v.push(x);if(x>m)m=x}bars.forEach(function(el,k){el.style.height=(12+v[k]/m*88)+'%'});c.close()})}).catch(function(){})}catch(e){}
+/* pause loops when off-screen */
+if('IntersectionObserver'in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})});all('.mq,.phone').forEach(function(e){po.observe(e)})}
 })();

@@ -19,35 +19,37 @@
 <section class="hero"><div class="wrap">
 <div>
 <span class="pill">Free &amp; Ad-Free · Android 8.0+ &amp; iOS</span>
-<h1>Music, stripped back to pure sound.</h1>
+<h1 aria-label="Music, stripped back to pure sound."><span class="wm"><span style="--i:0">Music,</span></span> <span class="wm"><span style="--i:1">stripped</span></span> <span class="wm"><span style="--i:2">back</span></span> <span class="wm"><span style="--i:3">to</span></span> <span class="wm"><span style="--i:4">pure</span></span> <span class="wm"><span style="--i:5">sound.</span></span></h1>
 <p class="lead">Caden is a fast, dark-first music player for Android and iOS. Stream without an account, follow live synced lyrics, and listen offline — all in a pure OLED black interface.</p>
 <div class="btns"><a class="btn w" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Download Latest</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Join the Discord</a></div>
-<p class="mono">Under development · tap the player to try it</p>
+<p class="mono">Under development · press play on the phone</p>
 </div>
 <div class="stage"><div class="phone"><div class="scr" aria-label="Caden player preview">
-<div class="notch"></div><div class="art"></div>
-<div class="tt"><b>Afterglow</b><span>Demo track · guyincrown</span></div>
+<div class="notch"></div><div class="art"></div><audio id="au" src="her.mp3" preload="metadata"></audio>
+<div class="tt"><b>her</b><span>JVKE</span></div>
 <div class="lyr" id="lyr" aria-live="off"></div>
-<div class="wv" id="wv" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="225" aria-valuenow="84" tabindex="0"></div>
-<div class="tm"><span id="t1">01:24</span><span>03:45</span></div>
+<div class="wv" id="wv" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="172" aria-valuenow="0" tabindex="0"></div>
+<div class="tm"><span id="t1">00:00</span><span class="du">00:00</span></div>
 <div class="pbar"><button aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="pp" id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="ppi"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button></div>
 </div></div></div>
 </div></section>
 
+<div class="mq" aria-hidden="true"><div><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span></div></div>
+
 <section id="features"><div class="wrap">
 <h2 class="rv">Everything you need to just listen.</h2>
 <div class="grid">
-<div class="card rv"><h3>Zero-login streaming</h3><p>Search and stream tracks, albums and artists immediately, with no account wall or tracking.</p></div>
-<div class="card rv"><h3>Real-time synced lyrics</h3><p>Follow word-timed and line-synced lyrics as they play. Tap a line to jump to it.</p></div>
-<div class="card rv"><h3>Offline downloads &amp; local audio</h3><p>Save tracks to your device and play them next to your own MP3 and FLAC library.</p></div>
-<div class="card rv"><h3>Audio effects &amp; speed</h3><p>Slowed + reverb, nightcore pitch and speed sliders, EQ presets and a sleep timer.</p></div>
-<div class="card rv"><h3>Dynamic OLED themes</h3><p>A soft album-art glow blended into a true #000000 canvas. Easy on the battery, sharp day or night.</p></div>
-<div class="card rv"><h3>Caden Recap</h3><p>Private, on-device listening stats and shareable dark-mode recap cards.</p></div>
+<div class="card rv" style="--d:0ms"><h3>Zero-login streaming</h3><p>Search and stream tracks, albums and artists immediately, with no account wall or tracking.</p></div>
+<div class="card rv" style="--d:90ms"><h3>Real-time synced lyrics</h3><p>Follow word-timed and line-synced lyrics as they play. Tap a line to jump to it.</p></div>
+<div class="card rv" style="--d:180ms"><h3>Offline downloads &amp; local audio</h3><p>Save tracks to your device and play them next to your own MP3 and FLAC library.</p></div>
+<div class="card rv" style="--d:0ms"><h3>Audio effects &amp; speed</h3><p>Slowed + reverb, nightcore pitch and speed sliders, EQ presets and a sleep timer.</p></div>
+<div class="card rv" style="--d:90ms"><h3>Dynamic OLED themes</h3><p>A soft album-art glow blended into a true #000000 canvas. Easy on the battery, sharp day or night.</p></div>
+<div class="card rv" style="--d:180ms"><h3>Caden Recap</h3><p>Private, on-device listening stats and shareable dark-mode recap cards.</p></div>
 </div></div></section>
 
 <section id="discord"><div class="wrap split">
 <div class="rv"><span class="mono">discord rich presence</span><h2 style="margin-top:1rem">Caden shows up on Discord.</h2><p class="lead">Your profile shows what you're playing, with the track, the artist and live progress. Nothing else leaves your phone.</p></div>
-<div class="rv"><div class="rpc"><small>Listening to Caden</small><div class="row"><img src="logo.png" alt="Caden logo" width="76" height="76"><div style="min-width:0;flex:1"><b>Afterglow</b><span>guyincrown</span><div class="prog"><i id="pg"></i></div><div class="tm"><span id="t2">01:24</span><span>03:45</span></div></div></div></div></div>
+<div class="rv"><div class="rpc"><small>Listening to Caden</small><div class="row"><img src="logo.png" alt="Caden logo" width="76" height="76"><div style="min-width:0;flex:1"><b>her</b><span>JVKE</span><div class="prog"><i id="pg"></i></div><div class="tm"><span id="t2">00:00</span><span class="du">00:00</span></div></div></div></div></div>
 </div></section>
 
 <section id="support"><div class="wrap">
