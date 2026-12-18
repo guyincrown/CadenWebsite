@@ -127,3 +127,12 @@ body{background-color:#0a0a0b;background-image:radial-gradient(rgba(255,255,255,
 .ph{transform-box:fill-box;transform-origin:50% 100%;animation:pb 3.6s ease-in-out infinite}@keyframes pb{50%{transform:translateY(-6px) rotate(-1.5deg)}}
 .hero .wrap{align-items:end}.hero{padding-bottom:0}#tour .stage{margin-top:3rem}
 .m2{width:min(420px,90%)}.m1{display:none}
+
+/* rpc header: green music symbol + elapsed counter */
+.rh{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}.rh small{margin:0;flex:1}
+.gi{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:rgba(35,165,90,.18);color:#23a55a}.gi svg{width:.95rem;height:.95rem}
+.el{display:inline-flex;align-items:center;gap:.4rem;font:500 .85rem 'JetBrains Mono',monospace;color:#23a55a;white-space:nowrap}.el b{font-weight:500}
+.el i{width:.5rem;height:.5rem;border-radius:50%;background:#23a55a;animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}
+.mascot img{display:block;width:100%;height:auto}
+.rpc .rh .gi{display:grid;color:#23a55a;font-size:inherit}.rpc .rh .el{display:inline-flex;color:#23a55a;font-size:.85rem}.rpc .rh .el b{display:inline;font-size:.85rem;color:#23a55a}
+.rpc .rh small{display:block;color:#dbdee1;font-size:.95rem}
