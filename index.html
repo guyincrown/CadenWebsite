@@ -13,8 +13,9 @@
 <header class="hd"><div class="wrap">
 <a class="brand" href="#top"><img src="logo.png" alt="" width="32" height="32">Caden</a>
 <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-<ul class="nav" id="nav"><li><a href="#features">Features</a></li><li><a href="#discord">Discord RPC</a></li><li><a href="#install">Install</a></li><li><a href="#developer">Developer</a></li><li><a class="btn w sm" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Download</a></li></ul>
+<ul class="nav" id="nav"><li><a href="#features">Features</a></li><li><a href="#discord">Discord RPC</a></li><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li><li><a href="#developer">Developer</a></li><li><a class="btn w sm" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Download</a></li></ul>
 </div></header>
+<div class="mq top" aria-hidden="true"><div><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span><span>Caden</span><span>•</span></div></div>
 <main id="top">
 <section class="hero"><div class="wrap">
 <div>
@@ -24,7 +25,7 @@
 <div class="btns"><a class="btn w" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Download Latest</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Join the Discord</a></div>
 <p class="mono">Under development · press play on the phone</p>
 </div>
-<div class="stage"><div class="phone"><div class="scr" aria-label="Caden player preview">
+<div class="stage"><div class="mascot m1"></div><div class="phone"><div class="scr" aria-label="Caden player preview">
 <div class="notch"></div><div class="art"></div><audio id="au" src="her.mp3" preload="metadata"></audio>
 <div class="tt"><b>her</b><span>JVKE</span></div>
 <div class="lyr" id="lyr" aria-live="off"></div>
@@ -32,6 +33,7 @@
 <div class="tm"><span id="t1">00:00</span><span class="du">00:00</span></div>
 <div class="pbar"><button aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="pp" id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="ppi"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button></div>
 </div></div></div>
+<label class="mono lrc">Have a .lrc file? Tap to preview synced lyrics<input type="file" id="lf" accept=".lrc,text/plain" hidden></label>
 </div></section>
 
 <div class="mq" aria-hidden="true"><div><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span><span>Free</span><span>Ad-free</span><span>No account</span><span>Synced lyrics</span><span>OLED black</span><span>Offline</span></div></div>
@@ -82,12 +84,31 @@
 <div class="btns"><a class="btn w" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener">Latest release</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Join Caden HQ &lt;3</a></div>
 </div></section>
 
+<div class="mq lbl" aria-hidden="true"><div><span>QUESTIONS</span><span>QUESTIONS</span><span>QUESTIONS</span><span>QUESTIONS</span><span>QUESTIONS</span><span>QUESTIONS</span><span>QUESTIONS</span><span>QUESTIONS</span></div></div>
+<section id="faq"><div class="wrap"><h2 class="rv">Frequently asked questions.</h2><p class="lead">Everything you probably wanted to ask before installing.</p>
+<div class="faq rv">
+<details><summary>Do I need an account?</summary><p>No. Search, streaming and synced lyrics work with zero login and no tracking.</p></details>
+<details><summary>Is Caden really free?</summary><p>Yes. No ads, no subscription and no paywall.</p></details>
+<details><summary>Where is my data kept?</summary><p>On your phone. Caden is 100% client-side: playlists, downloads and your Recap stats never leave the device.</p></details>
+<details><summary>Why does Android show an unknown developer notice?</summary><p>Google Play Protect shows it for apps from developers it hasn't seen before. Tap More details, then Install anyway.</p></details>
+<details><summary>How do I install on iOS?</summary><p>Sideload the .ipa with AltStore or SideStore. No jailbreak and no paid developer account needed.</p></details>
+<details><summary>When is the full release?</summary><p>Caden is still under development. Watch the GitHub repo and Caden HQ on Discord for beta builds.</p></details>
+</div></div></section>
+
+<section id="download"><div class="wrap dl"><div class="mascot m2"></div><div class="rv"><h2>Download now.</h2><p class="lead">Grab the latest build from GitHub. Pick your phone.</p>
+<div class="two"><a class="card" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener"><h3>Android</h3><p>.apk · Android 8.0 and newer</p></a><a class="card" href="https://github.com/guyincrown/CadenMusic/releases/latest" target="_blank" rel="noopener"><h3>iOS</h3><p>.ipa · sideload with AltStore or SideStore</p></a></div>
+<div class="btns"><a class="btn w" href="https://github.com/guyincrown/CadenMusic" target="_blank" rel="noopener">View source</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Join Caden HQ &lt;3</a></div></div></div></section>
+
 <section id="developer"><div class="wrap dev">
 <img src="avatar.jpg" alt="Div's avatar" width="132" height="132" loading="lazy">
 <div class="rv"><h2>Built by Div.</h2><p class="lead">I'm Div (guyincrown, also isdivreal), an indie dev making Android apps, iOS tools and Discord bots. Caden is free and has no ads, and it will stay that way &lt;3</p>
 <div class="links"><a class="btn" href="https://crownwtf.vercel.app" target="_blank" rel="noopener">Portfolio</a><a class="btn" href="https://bloomcodeapp.vercel.app" target="_blank" rel="noopener">BloomCode</a><a class="btn" href="https://github.com/guyincrown/CadenMusic" target="_blank" rel="noopener">GitHub source</a><a class="btn js-discord" href="https://discord.gg/mgQuzk63PJ" target="_blank" rel="noopener">Caden HQ &lt;3</a></div></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="logo.png" alt="" width="32" height="32">Caden</a><span class="mono">© 2026 guyincrown · Made with &lt;3</span></div></footer>
+<footer><div class="wrap fc"><div><a class="brand" href="#top"><img src="logo.png" alt="" width="38" height="38">Caden</a><p class="mono" style="margin-top:1rem">Not affiliated with Google, Apple or Spotify.</p></div>
+<div><b>Download</b><a href="https://github.com/guyincrown/CadenMusic/releases/latest">Android (.apk)</a><a href="https://github.com/guyincrown/CadenMusic/releases/latest">iOS (.ipa)</a></div>
+<div><b>Resources</b><a href="https://github.com/guyincrown/CadenMusic">GitHub source</a><a href="https://github.com/guyincrown/CadenMusic/releases">Releases</a></div>
+<div><b>Community</b><a class="js-discord" href="https://discord.gg/mgQuzk63PJ">Discord</a><a href="https://crownwtf.vercel.app">Portfolio</a><a href="https://bloomcodeapp.vercel.app">BloomCode</a></div></div>
+<div class="wrap"><span class="mono">© 2026 guyincrown · Made with &lt;3</span></div></footer>
 <script src="script.js" defer></script>
 </body></html>
